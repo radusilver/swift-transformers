@@ -901,8 +901,10 @@ extension HubApi {
             #if canImport(Network)
             monitor.pathUpdateHandler = { [weak self] path in
                 guard let self else { return }
-                Task {
-                    await self.state.update(path: path)
+                DispatchQueue.main.async {
+                    Task {
+                        await self.state.update(path: path)
+                    }
                 }
             }
 
